@@ -49,6 +49,7 @@ function UserForm({ onCreated, initialData = null, onSaved, onCancel }) {
       if (editing) {
         await userService.update(initialData.id, payload)
         setMessage('Usuario actualizado correctamente.')
+        setForm({ email: '', password: '', full_name: '', role: 'freelancer', status: 'active' })
         onSaved?.()
       } else {
         await userService.create(payload)

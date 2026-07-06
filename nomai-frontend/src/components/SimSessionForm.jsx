@@ -38,24 +38,25 @@ function SimSessionForm({ onCreated, initialData = null, onSaved, onCancel }) {
     setSubmitting(true)
 
     try {
-      // Build payload according to backend model:
-      // required: user_id, project_id, company_id, ai_persona_id, status, mode
+      const normalizeField = (value) => (value === '' ? null : value);
+
       const payload = {
-        user_id: 'user-123',
-        project_id: form.title || `project-${Date.now()}`,
-        company_id: form.client_name || `company-${Date.now()}`,
-        ai_persona_id: form.project_type || 'persona-default',
+        user_id: 123,
+        project_id: normalizeField(form.title),
+        company_id: normalizeField(form.client_name),
+        ai_persona_id: normalizeField(form.project_type),
         status: 'pending',
         mode: 'learning',
         metadata: {
-          difficulty: form.difficulty,
-          description: form.description
+          difficulty: normalizeField(form.difficulty),
+          description: normalizeField(form.description)
         }
-      }
+      };
 
       if (editing) {
         await simSessionService.update(initialData.id, payload)
         setMessage('Simulación actualizada correctamente.')
+        setForm({ title: '', client_name: '', project_type: '', difficulty: '', description: '' })
         onSaved?.()
       } else {
         await simSessionService.create(payload)

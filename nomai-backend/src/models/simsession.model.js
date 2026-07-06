@@ -107,10 +107,17 @@ export default class SimSessionModel {
     validateSimSessionPayload(payload, { isCreate: false });
 
     try {
+      const normalizeEmptyStrings = (value) => (value === '' ? null : value);
       const updateData = {
         ...payload,
         last_activity_at: new Date().toISOString(),
       };
+
+      for (const field of ['project_id', 'company_id', 'ai_persona_id', 'status', 'mode']) {
+        if (updateData[field] !== undefined) {
+          updateData[field] = normalizeEmptyStrings(updateData[field]);
+        }
+      }
 
       // Remove read-only or auto-generated fields if they are in payload
       delete updateData.id;
