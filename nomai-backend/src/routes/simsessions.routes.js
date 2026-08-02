@@ -1,7 +1,10 @@
 import { Router } from 'express';
 import * as simSessionController from '../controllers/simsession.controller.js';
+import { authenticate } from '../middlewares/auth.middleware.js';
 
 const router = Router();
+
+router.use(authenticate);
 
 router.get('/', simSessionController.getAll);
 router.get('/:id', simSessionController.getById);

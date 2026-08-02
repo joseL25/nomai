@@ -1,13 +1,10 @@
 import { Router } from 'express';
 import * as userController from '../controllers/user.controller.js';
+import { authenticate } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
-// Usuario hardcodeado mientras se integra autenticación real
-router.use((req, _res, next) => {
-  req.userId = 'user-123';
-  next();
-});
+router.use(authenticate);
 
 router.get('/', userController.getAll);
 router.get('/:id', userController.getById);

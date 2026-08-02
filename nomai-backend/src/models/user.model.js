@@ -58,6 +58,24 @@ export default class UserModel {
     }
   }
 
+  async getByEmail(email) {
+    try {
+      const { data, error } = await supabase
+        .from('User')
+        .select('*')
+        .eq('email', email)
+        .maybeSingle();
+
+      if (error) {
+        throw error;
+      }
+      return data;
+    } catch (error) {
+      console.error(`Error in UserModel.getByEmail for email ${email}:`, error.message);
+      throw error;
+    }
+  }
+
   async create(payload) {
     validateUserPayload(payload, { isCreate: true });
 
