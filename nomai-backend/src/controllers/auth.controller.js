@@ -35,9 +35,9 @@ export const register = async (req, res) => {
       email,
       password_hash,
       full_name,
+      avatar_url,
       role,
       status,
-      avatar_url,
     });
 
     res.status(201).json({ user: serializeUser(createdUser) });
