@@ -6,6 +6,8 @@ import UserForm from './components/UserForm.jsx'
 import UserList from './components/UserList.jsx'
 import Nav from './components/Nav.jsx'
 import Landing from './components/Landing.jsx'
+import Login from './components/Login.jsx'
+import Register from './components/Register.jsx'
 
 function App() {
   const [refreshKey, setRefreshKey] = useState(0)
@@ -14,6 +16,7 @@ function App() {
   const [editingUser, setEditingUser] = useState(null)
   const { pathname } = useLocation()
   const isLanding = pathname === '/'
+  const isAuthRoute = pathname === '/login' || pathname === '/register'
 
   function handleCreated() {
     setRefreshKey((current) => current + 1)
@@ -39,7 +42,7 @@ function App() {
         color: '#e8dfee',
         minHeight: '100vh'
       }}>
-        {!isLanding && (
+        {!isLanding && !isAuthRoute && (
           <header style={{ marginBottom: '32px' }}>
             <h1 style={{ 
               margin: 0, 
@@ -52,11 +55,13 @@ function App() {
           </header>
         )}
 
-      {!isLanding && <Nav />}
+      {!isLanding && !isAuthRoute && <Nav />}
 
       <div style={{ marginTop: isLanding ? '0' : '24px' }}>
         <Routes>
           <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<Login onSwitch={() => window.location.assign('/register')} />} />
+          <Route path="/register" element={<Register onSwitch={() => window.location.assign('/login')} />} />
 
           <Route
             path="/sim-sessions"

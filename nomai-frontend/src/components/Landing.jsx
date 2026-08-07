@@ -104,7 +104,7 @@ function Landing() {
             pointerEvents: 'none'
           }} />
           <button
-            onClick={() => navigate('/sim-sessions')}
+            onClick={() => navigate('/login')}
             style={{
               position: 'relative',
               padding: '14px 36px',
