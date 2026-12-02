@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { authService } from '../services/auth.service.js'
 
 function Register({ onSwitch }) {
   const [form, setForm] = useState({
@@ -22,14 +24,23 @@ function Register({ onSwitch }) {
     setError('')
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 600))
-      console.log('Register placeholder', form)
+      await authService.register({
+        email: form.email,
+        password: form.password,
+        full_name: form.full_name,
+        role: form.role,
+        status: form.status
+      })
+      // redirect to login after successful registration
+      navigate('/login')
     } catch (err) {
-      setError('No se pudo crear la cuenta.')
+      setError(err?.response?.data?.message || 'No se pudo crear la cuenta.')
     } finally {
       setSubmitting(false)
     }
   }
+
+  const navigate = useNavigate()
 
   return (
     <div style={{

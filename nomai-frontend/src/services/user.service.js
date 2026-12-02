@@ -1,10 +1,22 @@
 import axios from 'axios'
 
 const userApi = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "/api",
-  headers: {
-    'Content-Type': 'application/json'
+  baseURL: import.meta.env.VITE_API_URL || '/api',
+  headers: { 'Content-Type': 'application/json' }
+})
+
+// Attach token from localStorage (if present) before each request
+userApi.interceptors.request.use((config) => {
+  try {
+    const token = localStorage.getItem('auth_token')
+    if (token) {
+      config.headers = config.headers || {}
+      config.headers.Authorization = `Bearer ${token}`
+    }
+  } catch (e) {
+    console.log(e);
   }
+  return config
 })
 
 export const userService = {

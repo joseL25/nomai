@@ -7,6 +7,20 @@ const simSessionApi = axios.create({
   }
 })
 
+simSessionApi.interceptors.request.use((config) => {
+  try {
+    const token = localStorage.getItem('auth_token')
+    if (token) {
+      config.headers = config.headers || {}
+      config.headers.Authorization = `Bearer ${token}`
+      console.log(token)
+    }
+  } catch (e) {
+    console.log(e)
+  }
+  return config
+})
+
 export const simSessionService = {
   getAll,
   getById,

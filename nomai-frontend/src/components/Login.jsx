@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { authService } from '../services/auth.service.js'
 
 function Login({ onSwitch }) {
   const [form, setForm] = useState({ email: '', password: '' })
@@ -16,14 +18,21 @@ function Login({ onSwitch }) {
     setError('')
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 600))
-      console.log('Login placeholder', form)
+      const result = await authService.login({ email: form.email, password: form.password })
+      const token = result?.token
+      if (token) {
+        localStorage.setItem('auth_token', token)
+      }
+      // redirect after successful login
+      navigate('/sim-sessions')
     } catch (err) {
-      setError('No se pudo iniciar sesión.')
+      setError(err?.response?.data?.message || 'No se pudo iniciar sesión.')
     } finally {
       setSubmitting(false)
     }
   }
+
+  const navigate = useNavigate()
 
   return (
     <div style={{
